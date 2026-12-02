@@ -25,6 +25,19 @@ API RESTful desarrollada en **C# con .NET (ASP.NET Core)** diseñada para automa
 
 ---
 
+## ⚖️ Reglas de Negocio Implementadas
+
+El sistema aplica las siguientes reglas de negocio para garantizar la integridad de las citas médicas en memoria:
+
+* **Identificación única:** Cada cita, paciente y médico recibe un identificador numérico autoincremental único generado automáticamente por el servicio en memoria.
+* **Validación de identidad del paciente:** El DNI del paciente es obligatorio y debe cumplir estrictamente con un formato numérico de **8 dígitos** (`^\d{8}$`).
+* **Datos obligatorios y límites de longitud:** Toda cita requiere nombre del paciente (máximo 100 caracteres), nombre del médico, especialidad, fecha/hora y motivo de consulta (máximo 250 caracteres).
+* **Ciclo de vida y estados de la cita:** Toda cita registrada inicia por defecto con el estado **`Pendiente`**. Posteriormente puede transicionar a estados como **`Confirmada`** o **`Cancelada`** mediante el endpoint `PATCH /api/citas/{id}/estado`.
+* **Control de inexistencia:** Cualquier consulta, actualización, cambio de estado o eliminación sobre un ID que no exista en la colección en memoria lanza una excepción controlada que retorna un estado HTTP **`404 Not Found`** bajo el estándar **RFC 7807 (`ProblemDetails`)**.
+* **Persistencia en memoria:** Los registros se mantienen activos durante todo el ciclo de vida de ejecución del servidor mediante una instancia `Singleton` de `List<Cita>`, incluyendo un registro semilla inicial para pruebas inmediatas.
+
+---
+
 ## 👥 Integrantes y División de Roles del Equipo
 
 El desarrollo del proyecto se organizó de manera colaborativa entre los tres integrantes del **Grupo 2**:
