@@ -1,0 +1,285 @@
+{
+  "info": {
+    "_postman_id": "b2c53d25-242f-452e-bd37-555f89c24795",
+    "name": "ClinicaApi - Gestión de Citas Grupo 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55086358",
+    "_collection_link": "https://go.postman.co/collection/55086358-b2c53d25-242f-452e-bd37-555f89c24795?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Listar todas las citas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Estado HTTP es 200 OK\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La respuesta es un arreglo (lista) de citas\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7069/api/citas",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7069",
+          "path": [
+            "api",
+            "citas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Registrar nueva cita",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Estado HTTP es 201 Created\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Retorna el ID generado y estado Pendiente\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.id).to.be.above(0);\r",
+              "    pm.expect(jsonData.estado).to.eql(\"Pendiente\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombrePaciente\": \"Valeria Gómez\",\r\n  \"dniPaciente\": \"45678912\",\r\n  \"nombreMedico\": \"Dr. Luis Paredes\",\r\n  \"especialidadMedico\": \"Dermatología\",\r\n  \"fechaHora\": \"2026-12-01T15:30:00\",\r\n  \"motivoConsulta\": \"Evaluación dermatológica\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7069/api/citas",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7069",
+          "path": [
+            "api",
+            "citas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Validación DTO inválido (Error 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Estado HTTP es 400 Bad Request por validación\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombrePaciente\": \"\",\r\n  \"dniPaciente\": \"123\",\r\n  \"nombreMedico\": \"Dr. Luis Paredes\",\r\n  \"especialidadMedico\": \"Dermatología\",\r\n  \"fechaHora\": \"2026-12-01T15:30:00\",\r\n  \"motivoConsulta\": \"Prueba de error\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7069/api/citas",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7069",
+          "path": [
+            "api",
+            "citas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Consultar ID inexistente (Error 404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Estado HTTP es 404 Not Found\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Respuesta cumple formato ProblemDetails (RFC 7807)\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.status).to.eql(404);\r",
+              "    pm.expect(jsonData.title).to.eql(\"Recurso no encontrado\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7069/api/citas/999",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7069",
+          "path": [
+            "api",
+            "citas",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Actualizar cita por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Estado HTTP es 200 OK\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El nombre del paciente fue actualizado\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.paciente).to.eql(\"Juan Pérez Actualizado\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombrePaciente\": \"Juan Pérez Actualizado\",\r\n  \"dniPaciente\": \"12345678\",\r\n  \"nombreMedico\": \"Dr. Carlos Mendoza\",\r\n  \"especialidadMedico\": \"Cardiología\",\r\n  \"fechaHora\": \"2026-12-05T09:00:00\",\r\n  \"motivoConsulta\": \"Control cardiológico reprogramado\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7069/api/citas/1",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7069",
+          "path": [
+            "api",
+            "citas",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Eliminar cita por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Estado HTTP es 204 No Content\", function () {\r",
+              "    pm.response.to.have.status(204);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7069/api/citas/1",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7069",
+          "path": [
+            "api",
+            "citas",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
