@@ -1,4 +1,25 @@
+<div align="center">
+
+# 🏛️ ZEGEL — ESCUELA DE TECNOLOGÍA
+### Evaluación Parcial — Desarrollo de Servicios Web
+
+---
+
 # 🏥 ClinicaApi - Sistema de Gestión de Citas Médicas (API RESTful)
+
+| Datos Académicos | Detalle |
+| :--- | :--- |
+| **Unidad Didáctica** | Desarrollo de Servicios Web |
+| **Docente** | Félix Contreras |
+| **Equipo** | Grupo 2 |
+| **Integrantes** | • Matthew Ameri Davila<br>• Isabel Banda<br>• Viviana Ríos |
+| **Tecnologías** | C# • .NET 10 (ASP.NET Core) • OpenAPI / Scalar • Postman |
+
+</div>
+
+---
+
+## 📋 Descripción del Proyecto
 
 API RESTful desarrollada en **C# con .NET (ASP.NET Core)** diseñada para automatizar el registro, consulta, actualización, cambio de estado y eliminación de citas médicas de una clínica privada, reemplazando el control manual en agendas físicas por una arquitectura en capas desacoplada y escalable.
 
@@ -6,7 +27,7 @@ API RESTful desarrollada en **C# con .NET (ASP.NET Core)** diseñada para automa
 
 ## 👥 Integrantes y División de Roles del Equipo
 
-El desarrollo del proyecto se organizó de manera colaborativa entre los tres integrantes del equipo:
+El desarrollo del proyecto se organizó de manera colaborativa entre los tres integrantes del **Grupo 2**:
 
 | Integrante | Rol Asignado | Responsabilidades Técnicas |
 | :--- | :--- | :--- |
@@ -46,11 +67,11 @@ ClinicaApi/
 
 Antes de ejecutar el proyecto en un entorno local, asegúrate de contar con las siguientes herramientas instaladas:
 
-* **.NET SDK 8.0 o superior** (desarrollado y probado en **.NET 10**).
-  * *Verificación en consola:* `dotnet --version`
-* **IDE recomendado:** Visual Studio 2022 (con la carga de trabajo *Desarrollo de ASP.NET y web*) o Visual Studio Code (con la extensión *C# Dev Kit*).
-* **Cliente API:** Postman Desktop (para ejecutar la colección de pruebas automatizadas).
-* **Control de versiones:** Git.
+- **.NET SDK 8.0 o superior** (desarrollado y probado en **.NET 10**).
+  - *Verificación en consola:* `dotnet --version`
+- **IDE recomendado:** Visual Studio 2022 (con la carga de trabajo *Desarrollo de ASP.NET y web*) o Visual Studio Code (con la extensión *C# Dev Kit*).
+- **Cliente API:** Postman Desktop (para ejecutar la colección de pruebas automatizadas).
+- **Control de versiones:** Git.
 
 ---
 
@@ -58,7 +79,7 @@ Antes de ejecutar el proyecto en un entorno local, asegúrate de contar con las 
 
 1. **Clonar el repositorio desde GitHub:**
    ```bash
-   git clone [[https://github.com/TU_USUARIO/ClinicaApi.git](https://github.com/TU_USUARIO/ClinicaApi.git](https://github.com/MatthewA04/ClinicaApi.git))
+   git clone [https://github.com/MatthewA04/ClinicaApi.git](https://github.com/MatthewA04/ClinicaApi.git)
    ```
 
 2. **Navegar hacia la carpeta del proyecto donde se encuentra el archivo `.csproj`:**
@@ -80,8 +101,8 @@ Antes de ejecutar el proyecto en un entorno local, asegúrate de contar con las 
 
 5. **Verificar los puertos de escucha en la terminal:**
    Una vez iniciada la aplicación, la consola mostrará las direcciones activas en entorno `Development`:
-   * **HTTPS:** `https://localhost:7069`
-   * **HTTP:** `http://localhost:5070`
+   - **HTTPS:** `https://localhost:7069`
+   - **HTTP:** `http://localhost:5070`
 
 ---
 
