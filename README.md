@@ -14,7 +14,7 @@
 | **Equipo** | Grupo 2 |
 | **Integrantes** | • Matthew Ameri Davila LN74446054 <br>• Isabel Banda VV74997041<br>• Viviana Ríos VV72538051|
 | **Tecnologías** | C# • .NET 10 (ASP.NET Core) • OpenAPI / Scalar • Postman |
-| **Video Exposicion** | https://drive.google.com/file/d/1TjfTOcD32inQJMwGGB8Iv_weJm0xo0W_/view?usp=sharing |
+| **Video Exposicion** | https://drive.google.com/drive/folders/18XuQgkJCStgq7wmSf7XJlOtAmOp27YVz?usp=sharing |
 
 </div>
 
