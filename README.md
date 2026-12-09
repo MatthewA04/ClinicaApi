@@ -10,11 +10,11 @@
 | Datos Académicos | Detalle |
 | :--- | :--- |
 | **Unidad Didáctica** | Desarrollo de Servicios Web |
-| **Docente** | Félix Contreras |
+| **Docente** | Félix Contreras Martínez |
 | **Equipo** | Grupo 2 |
 | **Integrantes** | • Matthew Ameri Davila LN74446054 <br>• Isabel Banda VV74997041<br>• Viviana Ríos VV72538051|
 | **Tecnologías** | C# • .NET 10 (ASP.NET Core) • OpenAPI / Scalar • Postman |
-| **Video Exposicion** | LINK AQUI |
+| **Video Exposicion** | https://drive.google.com/file/d/1TjfTOcD32inQJMwGGB8Iv_weJm0xo0W_/view?usp=sharing |
 
 </div>
 
